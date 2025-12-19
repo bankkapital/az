@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #1a1a2e;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: #16213e;
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00d4ff;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            background: #0f3460;
+            border: 1px solid #1a4d7a;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #00d4ff;
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0066ff 100%);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        .dashboard {
+            display: none;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            background: #16213e;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-header h1 {
+            color: #00d4ff;
+            font-size: 32px;
+        }
+
+        .logout-btn {
+            padding: 12px 24px;
+            background: #dc3545;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #16213e;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: #aaa;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            color: #00d4ff;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .messages-container {
+            background: #16213e;
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .messages-header {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .messages-header h2 {
+            color: #00d4ff;
+            font-size: 24px;
+        }
+
+        .clear-btn {
+            padding: 10px 20px;
+            background: #dc3545;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .clear-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .messages-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .message-card {
+            background: #0f3460;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #00d4ff;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .message-info {
+            flex: 1;
+        }
+
+        .message-name {
+            color: #00d4ff;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .message-code {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .message-time {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .message-content {
+            color: #fff;
+            font-size: 16px;
+            line-height: 1.6;
+            background: #1a4d7a;
+            padding: 15px;
+            border-radius: 10px;
+            word-wrap: break-word;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state p {
+            font-size: 18px;
+            margin-top: 15px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f3460;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00d4ff;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0099cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <h2>🔐 Admin Girişi</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>İstifadəçi adı</label>
+                    <input type="text" id="username" placeholder="İstifadəçi adını daxil edin" required>
+                </div>
+                <div class="input-group">
+                    <label>Şifrə</label>
+                    <input type="password" id="password" placeholder="Şifrəni daxil edin" required>
+                </div>
+                <button type="submit" class="login-btn">Daxil ol</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="dashboard" id="dashboard">
+        <div class="dashboard-header">
+            <h1>📊 Admin Dashboard</h1>
+            <button class="logout-btn" onclick="logout()">Çıxış</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Ümumi Mesajlar</h3>
+                <p id="totalMessages">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Bu gün</h3>
+                <p id="todayMessages">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Aktiv İstifadəçilər</h3>
+                <p id="activeUsers">0</p>
+            </div>
+        </div>
+
+        <div class="messages-container">
+            <div class="messages-header">
+                <h2>📨 Canlı Mesajlar</h2>
+                <button class="clear-btn" onclick="clearMessages()">Təmizlə</button>
+            </div>
+            <div class="messages-list" id="messagesList">
+                <div class="empty-state">
+                    <div style="font-size: 48px;">📭</div>
+                    <p>Hələ heç bir mesaj yoxdur</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        let isLoggedIn = false;
+        let messages = [];
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === 'ursamajor' && password === 'ursa618') {
+                isLoggedIn = true;
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('dashboard').classList.add('active');
+                socket.emit('adminLogin');
+            } else {
+                alert('İstifadəçi adı və ya şifrə yanlışdır!');
+            }
+        });
+
+        // Logout
+        function logout() {
+            isLoggedIn = false;
+            document.getElementById('loginContainer').style.display = 'flex';
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // Yeni mesaj gəldikdə
+        socket.on('messageReceived', function(data) {
+            if (isLoggedIn) {
+                messages.unshift(data);
+                updateMessages();
+                updateStats();
+                
+                // Notification sound
+                playNotification();
+            }
+        });
+
+        function updateMessages() {
+            const messagesList = document.getElementById('messagesList');
+            
+            if (messages.length === 0) {
+                messagesList.innerHTML = `
+                    <div class="empty-state">
+                        <div style="font-size: 48px;">📭</div>
+                        <p>Hələ heç bir mesaj yoxdur</p>
+                    </div>
+                `;
+                return;
+            }
+
+            messagesList.innerHTML = messages.map(msg => `
+                <div class="message-card">
+                    <div class="message-header">
+                        <div class="message-info">
+                            <div class="message-name">${escapeHtml(msg.name)}</div>
+                            <div class="message-code">${escapeHtml(msg.code)}</div>
+                        </div>
+                        <div class="message-time">${formatTime(msg.timestamp)}</div>
+                    </div>
+                    <div class="message-content">${escapeHtml(msg.message)}</div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('totalMessages').textContent = messages.length;
+            
+            const today = new Date().toDateString();
+            const todayMessages = messages.filter(msg => 
+                new Date(msg.timestamp).toDateString() === today
+            ).length;
+            document.getElementById('todayMessages').textContent = todayMessages;
+            
+            document.getElementById('activeUsers').textContent = messages.length > 0 ? 1 : 0;
+        }
+
+        function clearMessages() {
+            if (confirm('Bütün mesajları silmək istədiyinizdən əminsiniz?')) {
+                messages = [];
+                updateMessages();
+                updateStats();
+            }
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            return date.toLocaleString('az-AZ', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function playNotification() {
+            // Səs əlavə edə bilərik
+            const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBzGL0fPTgjMGHm7A7+OZURE');
+            audio.volume = 0.3;
+            audio.play().catch(() => {});
+        }
+    </script>
+</body>
+</html>
